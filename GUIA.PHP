@@ -10,6 +10,8 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+    En la función se define que es lo que quiero mostrar cuando se accede a esa ruta o cómo quiero manejar la solicitud.
+
 Route::get('/', function () {
     return "Hola Mundo";
 });
@@ -59,8 +61,10 @@ Hay diferentes tipos de metodos:
     Route::get('post/{post}/comment/{comment}', 'CommentController@show'); // Múltiples parámetros en la ruta
 
     Nota:
-        Las rutas se leen de arriba hacia abajo, por lo que si hay rutas que podrían coincidir con múltiples patrones, la primera coincidencia será la que se utilice.
-        Por ejemplo, si tienes una ruta Route::get('/cursos/{curso}', ...) y otra Route::get('/cursos/informacion', ...), la ruta de cursos informacion debe definirse antes de la ruta con parámetro {curso} para que funcione correctamente.
+        Las rutas se leen de arriba hacia abajo, por lo que si hay rutas que podrían coincidir con múltiples patrones, 
+        la primera coincidencia será la que se utilice.
+        Por ejemplo, si tienes una ruta Route::get('/cursos/{curso}', ...) y otra Route::get('/cursos/informacion', ...), 
+        la ruta de cursos informacion debe definirse antes de la ruta con parámetro {curso} para que funcione correctamente.
 
 - Pasar mas de un parámetro por ruta
     Route::get('/cursos/{curso}/modulo/{modulo}', function($curso, $modulo) {
@@ -107,19 +111,26 @@ Hay diferentes tipos de metodos:
 
 
     Nota:
-        Si queremos proteger una variable de manera global en todas las rutas, podemos utilizar el método Route::pattern en Provider/AppServiceProvider.php, por ejemplo:
+        Si queremos proteger una variable de manera global en todas las rutas, 
+        podemos utilizar el método Route::pattern en Provider/AppServiceProvider.php. 
         
+        Por ejemplo:
+        
+        Dentro de la función boot() del AppServiceProvider, podemos definir patrones globales para los parámetros de las rutas:
+
         Route::pattern('id', '[0-9]+'); // Solo permite números en el parámetro {id} de manera global en todas las rutas
 
-        Esto significa que cualquier ruta que tenga un parámetro {id} ahora solo aceptará números, sin necesidad de especificar la restricción en cada ruta individualmente.
+        Esto significa que cualquier ruta que tenga un parámetro {id} ahora solo aceptará números, 
+        sin necesidad de especificar la restricción en cada ruta individualmente.
 
 
-## Lista de Rutas
+## Lista de Rutas   !importante
 
     Con comando artisan podemos listar todas las rutas definidas en nuestra aplicación utilizando:
         php artisan route:list
         php artisan r:l // Abreviatura de route:list
-    Esto nos mostrará una tabla con todas las rutas definidas, incluyendo el método HTTP, la URI, el nombre de la ruta, el controlador asociado y los middleware aplicados.
+    Esto nos mostrará una tabla con todas las rutas definidas, incluyendo el método HTTP, la URI, el nombre de la ruta, 
+    el controlador asociado y los middleware aplicados.
 
     php artisan r:l --except-vendor // Lista todas las rutas definidas por nosotros, excluyendo las rutas de los paquetes de terceros (vendor)
 
@@ -137,7 +148,10 @@ Hay diferentes tipos de metodos:
     })->name('cursos.informacion'); // Nombrando la ruta como 'cursos.informacion'
 
     - En la ruta principal podemos utilizar el nombre de la ruta para generar URLs o redirecciones, por ejemplo:
-        route('cursos.informacion'); // Genera la URL de la ruta 'cursos.informacion'
+
+    Route::get('/', function() {
+        return route('cursos.informacion'); // Genera la URL de la ruta 'cursos.informacion'
+    });
 
 
 ## Como almacenar rutas en cache
@@ -150,11 +164,13 @@ Hay diferentes tipos de metodos:
     Para limpiar el cache de rutas, podemos utilizar:
         php artisan route:clear
 
-    Es recomendable limpiar el cache de rutas cada vez que se realicen cambios en las rutas para asegurarnos de que la aplicación utilice la versión más reciente de las mismas.
+    Es recomendable limpiar el cache de rutas cada vez que se realicen cambios en las rutas para asegurarnos de que la 
+    aplicación utilice la versión más reciente de las mismas.
     Tambien usar:
         php artisan route:refresh // Limpia y vuelve a generar el cache de rutas
 
-    Usar en producción para mejorar el rendimiento de la aplicación, ya que permite que Laravel cargue las rutas desde el cache en lugar de procesarlas cada vez que se realiza una solicitud.
+    Usar en producción para mejorar el rendimiento de la aplicación, ya que permite que Laravel cargue las rutas desde 
+    el cache en lugar de procesarlas cada vez que se realiza una solicitud.
 
 
 ## Rutas necesarias para hacer un CRUD
@@ -205,7 +221,8 @@ Esto generará un archivo de controlador en la carpeta `app/Http/Controllers` co
     php artisan make:controller PostController
 
 Es importante llevar una convención consistente en la nomenclatura de los controladores y los métodos para mantener un código organizado y fácil de mantener.
-Por ejemplo antes del nombre controller debemos indicar el recurso que manejará en singular. Por ejemplo, si el controlador manejará posts, el nombre del controlador sería `PostController`.
+Por ejemplo antes del nombre controller debemos indicar el recurso que manejará en singular. 
+Por ejemplo, si el controlador manejará posts, el nombre del controlador sería `PostController`.
 
 - Definir metodos
     public function index() {
@@ -236,7 +253,10 @@ Por ejemplo antes del nombre controller debemos indicar el recurso que manejará
         return "Eliminando el post: " . $post;
     }
 
-En rutas, podemos asociar las diferentes acciones del controlador a las rutas correspondientes utilizando la sintaxis de array con el nombre del controlador y el método. Por ejemplo:
+En rutas, podemos asociar las diferentes acciones del controlador a las rutas correspondientes utilizando 
+la sintaxis de array con el nombre del controlador y el método. 
+
+Por ejemplo:
 
     Route::get('/posts', [PostController::class, 'index']);
     Route::get('/posts/create', [PostController::class, 'create']);
@@ -248,7 +268,10 @@ En rutas, podemos asociar las diferentes acciones del controlador a las rutas co
 
 - Nombres de rutas
 
-En Laravel, podemos asignar nombres a las rutas utilizando el método `name`. Esto nos permite referirnos a las rutas por su nombre en lugar de la URL, lo que facilita la generación de enlaces y redirecciones. Por ejemplo:
+En Laravel, podemos asignar nombres a las rutas utilizando el método `name`. 
+Esto nos permite referirnos a las rutas por su nombre en lugar de la URL, lo que facilita la generación de enlaces y redirecciones. 
+
+Por ejemplo:
 
     Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
     Route::get('/posts/create', [PostController::class, 'create'])->name('posts.create');
@@ -260,7 +283,10 @@ En Laravel, podemos asignar nombres a las rutas utilizando el método `name`. Es
 
 ## Route Resource
 
-En Laravel, podemos definir un conjunto completo de rutas para un recurso utilizando el método `Route::resource`. Esto nos permite generar automáticamente las rutas para las acciones típicas de un CRUD (Create, Read, Update, Delete) de un recurso. Por ejemplo:
+En Laravel, podemos definir un conjunto completo de rutas para un recurso utilizando el método `Route::resource`. 
+Esto nos permite generar automáticamente las rutas para las acciones típicas de un CRUD (Create, Read, Update, Delete) de un recurso. 
+
+Por ejemplo:
 
     Route::resource('posts', PostController::class); // Genera automáticamente todas las rutas para el CRUD de posts
 
@@ -283,7 +309,8 @@ En Laravel, podemos definir un conjunto completo de rutas para un recurso utiliz
 
     Route::ApiResource('posts', PostController::class); // Genera automáticamente las rutas para un recurso de API (sin las rutas de creación y edición)
 
-    En AppServiceProvider, podemos registrar rutas globales o realizar configuraciones adicionales para nuestras rutas si es necesario. Por ejemplo, podemos definir un prefijo común para todas las rutas de un recurso o aplicar middleware de manera global.
+    En AppServiceProvider, podemos registrar rutas globales o realizar configuraciones adicionales para nuestras rutas si es necesario. 
+    Por ejemplo, podemos definir un prefijo común para todas las rutas de un recurso o aplicar middleware de manera global.
     Route::resourceVerbs([
         'create' => 'crear',
         'edit' => 'editar'
@@ -292,7 +319,10 @@ En Laravel, podemos definir un conjunto completo de rutas para un recurso utiliz
 
 ## Grupo de Rutas
 
-En Laravel, podemos agrupar rutas que comparten características comunes, como prefijos de URL, middleware o namespaces. Esto nos permite organizar mejor nuestras rutas y aplicar configuraciones de manera consistente. Por ejemplo:
+En Laravel, podemos agrupar rutas que comparten características comunes, como prefijos de URL, middleware o namespaces. 
+Esto nos permite organizar mejor nuestras rutas y aplicar configuraciones de manera consistente. 
+
+Por ejemplo:
 
     Route::prefix('admin')->group(function () {
         Route::get('/dashboard', [AdminController::class, 'dashboard'])->name('admin.dashboard');
@@ -325,6 +355,23 @@ En Laravel, podemos agrupar rutas que comparten características comunes, como p
             Route::get('/{post}/edit', 'edit')->name('posts.edit');
             Route::put('/{post}', 'update')->name('posts.update');
             Route::delete('/{post}', 'destroy')->name('posts.destroy');
+        });
+
+Caso de uso:
+
+    Supongamos que queremos agrupar todas las rutas relacionadas con la administración de publicaciones bajo un prefijo común y 
+    aplicar un middleware de autenticación. 
+    
+    Podemos hacerlo de la siguiente manera:
+
+        Route::prefix('admin/posts')->middleware(['auth'])->controller(PostController::class)->group(function () {
+            Route::get('/', 'index')->name('admin.posts.index');
+            Route::get('/create', 'create')->name('admin.posts.create');
+            Route::post('/', 'store')->name('admin.posts.store');
+            Route::get('/{post}', 'show')->name('admin.posts.show');
+            Route::get('/{post}/edit', 'edit')->name('admin.posts.edit');
+            Route::put('/{post}', 'update')->name('admin.posts.update');
+            Route::delete('/{post}', 'destroy')->name('admin.posts.destroy');
         });
 
 */
